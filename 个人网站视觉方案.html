@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Editorial - Design Specimen</title>
+    <style>
+        /* 
+          FLUID EDITORIAL STYLE - DESIGN SPECIMEN (流动印物风格规范 - 确认版)
+          ===================================================================
+          Target Audience: Codex / LLM / Frontend Engineer
+          Theme: Personal Website, Ethereal Light, Whisper Glassmorphism, Restrained Typography
+        */
+
+        :root {
+            /* 1. Color Tokens (微调为更低饱和度的雅致色，保留流光感但更显沉静) */
+            --color-text-main: #1C211F;         /* 主文本：深冷矿石黑 */
+            --color-text-muted: #5A6360;        /* 次文本：薄暮灰 */
+            --color-text-subtle: #8E9894;       /* 弱文本：薄雾灰 */
+            
+            /* 雅致低饱和度渐变色值 */
+            --color-accent-mint: #E1F2F0;       /* 弱薄荷绿 */
+            --color-accent-pink: #F5E6EB;       /* 柔灰粉 */
+            --color-accent-peach: #FAF3F0;      /* 暖燕麦 */
+            --color-accent-blue: #E1ECF2;       /* 冷雾蓝 */
+            --color-accent-purple: #EAE6F0;     /* 浅丁香紫 */
+            --color-accent-yellow: #FCFCED;     /* 浅麦芽黄 */
+            
+            /* 核心强调色（微调至更克制的灰蓝色与烟熏红） */
+            --color-accent: #3A5B78;            /* 烟波蓝 */
+            --color-accent-hover: #9E5544;      /* 烟熏冷红 */
+            
+            /* 玻璃态底色与边框（降低白色比重，增强透明度） */
+            --color-glass-bg: rgba(255, 255, 255, 0.3);
+            --color-glass-border: rgba(255, 255, 255, 0.45);
+            --color-border-strong: rgba(28, 31, 30, 0.08);
+            --color-hover: rgba(255, 255, 255, 0.45);
+
+            /* 2. Typography Tokens */
+            --font-serif: "Georgia", "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+            /* 3. Spacing Tokens */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+
+            /* 4. Radius Tokens */
+            --radius-small: 4px;
+            --radius-control: 8px;
+            --radius-panel: 12px;
+
+            /* 5. Motion Tokens (更缓慢优雅的阻尼过渡) */
+            --motion-fast: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+            --motion-base: 550ms cubic-bezier(0.16, 1, 0.3, 1);
+            --motion-slow: 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 背景：放慢动画频率（35s）以实现“不易察觉但保持呼吸”的流光效果 */
+        body {
+            color: var(--color-text-main);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding: var(--space-10) var(--space-6) 120px var(--space-6); /* 增加底部 padding 防止截断 */
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, 
+                var(--color-accent-mint) 0%, 
+                var(--color-accent-peach) 34%, 
+                var(--color-accent-blue) 72%, 
+                var(--color-accent-purple) 100%
+            );
+            background-size: 400% 400%;
+            animation: gradientFluid 35s ease-in-out infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientFluid {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 极细微噪点层 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.018'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 大框架 */
+        .specimen-layout {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        /* 头部 */
+        .specimen-header {
+            border-bottom: 1.2px solid var(--color-text-main);
+            padding-bottom: var(--space-4);
+        }
+
+        .specimen-title-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+        }
+
+        .specimen-header h1 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -0.8px;
+        }
+
+        .specimen-version {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* 双栏布局核心栅格（移除了 sticky，两侧自然流动高度） */
+        .specimen-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        .specimen-column-left {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .specimen-column-right {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+            /* 移除了 position: sticky 以保证长页面可完整自然滚动 */
+        }
+
+        /* 磨砂玻璃卡片容器 */
+        .glass-panel {
+            background-color: var(--color-glass-bg);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-panel);
+            backdrop-filter: blur(20px) saturate(110%);
+            -webkit-backdrop-filter: blur(20px) saturate(110%);
+            padding: var(--space-6);
+            box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+        }
+
+        .specimen-section-title {
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--color-border-strong);
+            padding-bottom: var(--space-2);
+            color: var(--color-text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 01. 风格总览 --- */
+        .overview-intro {
+            font-family: var(--font-serif);
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .overview-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+        }
+
+        .overview-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-control);
+            padding: var(--space-4);
+        }
+
+        .overview-card h3 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-2);
+            color: var(--color-accent);
+        }
+
+        .overview-card p {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- 02. 设计变量可视化 --- */
+        .token-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .token-sub-title {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-muted);
+        }
+
+        /* 渐变色展示卡片 */
+        .color-gradient-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-2);
+        }
+
+        .gradient-token-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-control);
+            padding: var(--space-2);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .gradient-preview {
+            height: 40px;
+            border-radius: var(--radius-small);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .gradient-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .gradient-name {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .gradient-hexs {
+            font-family: var(--font-mono);
+            font-size: 8px;
+            color: var(--color-text-muted);
+            word-break: break-all;
+        }
+
+        /* 排版系统 */
+        .typography-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .typography-table th, .typography-table td {
+            text-align: left;
+            padding: var(--space-2) var(--space-1);
+            border-bottom: 1px solid var(--color-border-strong);
+        }
+
+        .typography-table th {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-subtle);
+        }
+
+        .typography-table td {
+            font-size: 11px;
+        }
+
+        /* --- 03. 交互规则 --- */
+        .rule-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3);
+        }
+
+        .rule-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-control);
+            padding: var(--space-4);
+        }
+
+        .rule-card h3 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-2);
+            border-bottom: 1px solid var(--color-border-strong);
+            padding-bottom: 4px;
+        }
+
+        .rule-card.allow h3 { color: #2E5A44; }
+        .rule-card.prohibit h3 { color: var(--color-accent-hover); }
+
+        .rule-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .rule-card li {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            position: relative;
+            padding-left: var(--space-3);
+            line-height: 1.5;
+        }
+
+        .rule-card.allow li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2E5A44;
+            font-weight: bold;
+        }
+
+        .rule-card.prohibit li::before {
+            content: "✕";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-hover);
+            font-weight: bold;
+        }
+
+        /* --- 04. 核心沙盒 --- */
+        .sandbox-header {
+            border-bottom: 1px solid var(--color-border-strong);
+            padding-bottom: var(--space-3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sandbox-title {
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .sandbox-badge {
+            font-family: var(--font-mono);
+            font-size: 8px;
+            background: linear-gradient(135deg, var(--color-accent-pink), var(--color-accent-blue));
+            border: 1px solid var(--color-glass-border);
+            padding: 2.5px var(--space-2);
+            border-radius: var(--radius-small);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .component-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .component-meta {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text-subtle);
+            border-bottom: 1px dashed var(--color-border-strong);
+            padding-bottom: 4px;
+        }
+
+        /* A. Editorial Index Row (微动效更淡雅克制) */
+        .index-list-container {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--color-border-strong);
+        }
+
+        .item-row {
+            position: relative;
+            border-bottom: 1px solid var(--color-border-strong);
+            background-color: transparent;
+            z-index: 2;
+        }
+
+        /* 行悬停背后的光晕：调低不透明度，减弱戏剧感 */
+        .item-row::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            border-radius: var(--radius-control);
+            background: linear-gradient(90deg, 
+                rgba(168, 237, 234, 0.25) 0%, 
+                rgba(254, 214, 227, 0.25) 50%, 
+                rgba(172, 224, 249, 0.25) 100%
+            );
+            z-index: -1;
+            opacity: 0;
+            filter: blur(6px);
+            transition: opacity var(--motion-base);
+        }
+
+        .item-row:hover::after {
+            opacity: 1;
+        }
+
+        .item-row:hover .row-title {
+            color: var(--color-accent-hover);
+        }
+
+        .row-header {
+            padding: var(--space-4) var(--space-2);
+            display: grid;
+            grid-template-columns: 32px 1fr auto;
+            align-items: center;
+            gap: var(--space-3);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .row-index {
+            font-family: var(--font-serif);
+            font-size: 13px;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .row-info-box {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .row-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--color-text-main);
+            transition: color var(--motion-fast);
+        }
+
+        .row-subtitle {
+            font-size: 11px;
+            color: var(--color-text-muted);
+        }
+
+        .row-meta-box {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .row-tag {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .row-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            color: var(--color-text-subtle);
+            transition: transform var(--motion-base);
+        }
+
+        .row-arrow svg {
+            width: 10px;
+            height: 10px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 折叠结构 */
+        .row-body-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows var(--motion-base);
+        }
+
+        .row-body-content {
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity var(--motion-fast);
+            padding: 0 var(--space-2) 0 32px;
+            font-size: 11.5px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        .item-row.expanded {
+            border-bottom-color: var(--color-border-strong);
+        }
+
+        .item-row.expanded .row-body-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .item-row.expanded .row-body-content {
+            opacity: 1;
+            padding-bottom: var(--space-4);
+        }
+
+        .item-row.expanded .row-arrow {
+            transform: rotate(180deg);
+            color: var(--color-accent-hover);
+        }
+
+        /* B. Slide Capsule Navigation */
+        .nav-container {
+            position: relative;
+            display: flex;
+            gap: var(--space-1);
+            border-bottom: 1px solid var(--color-border-strong);
+            padding-bottom: var(--space-2);
+        }
+
+        .tab-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            padding: var(--space-2) var(--space-4);
+            cursor: pointer;
+            z-index: 2;
+            transition: color var(--motion-fast);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--color-text-main);
+        }
+
+        /* 气态流光导航胶囊 */
+        .nav-indicator {
+            position: absolute;
+            bottom: var(--space-2);
+            left: 0;
+            height: 26px;
+            border-radius: var(--radius-small);
+            background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+            border: 1px solid var(--color-glass-border);
+            z-index: 1;
+            transform-origin: left center;
+            transition: transform var(--motion-base), width var(--motion-base);
+        }
+
+        /* C. Text Links */
+        .link-group {
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .text-link {
+            color: var(--color-text-main);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .text-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1.2px;
+            background: linear-gradient(90deg, var(--color-accent-mint), var(--color-accent-pink));
+            transform: scaleX(0.3);
+            transform-origin: left center;
+            transition: transform var(--motion-fast);
+        }
+
+        .text-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* D. Tags */
+        .tag-group {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px var(--space-2);
+            border-radius: var(--radius-small);
+            border: 1px solid var(--color-glass-border);
+            background-color: rgba(255, 255, 255, 0.25);
+            color: var(--color-text-muted);
+        }
+
+        .tag.tag-status {
+            background: linear-gradient(90deg, rgba(233,222,250,0.4), rgba(251,252,219,0.4));
+            color: var(--color-text-main);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* E. Copy Box */
+        .copy-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-control);
+            padding: var(--space-2) var(--space-4);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--color-text-main);
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: var(--space-2);
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-small);
+            padding: 2px var(--space-2);
+            font-size: 9px;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            color: var(--color-text-muted);
+            transition: var(--motion-fast);
+        }
+
+        .copy-btn:hover {
+            border-color: var(--color-text-main);
+            color: var(--color-text-main);
+        }
+
+        /* F. Log Timeline */
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            border-left: 1.2px dashed var(--color-border-strong);
+            padding-left: var(--space-3);
+            margin-left: 8px;
+            gap: var(--space-4);
+        }
+
+        .timeline-node {
+            position: relative;
+        }
+
+        .timeline-node::before {
+            content: "";
+            position: absolute;
+            left: calc(-1 * var(--space-3) - 4.5px);
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent-mint), var(--color-accent-pink));
+            border: 1px solid var(--color-glass-border);
+            transition: transform var(--motion-fast);
+        }
+
+        .timeline-node:hover::before {
+            transform: scale(1.3);
+        }
+
+        .timeline-time {
+            font-family: var(--font-serif);
+            font-size: 10px;
+            color: var(--color-text-subtle);
+        }
+
+        .timeline-content {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            margin-top: 2px;
+        }
+
+        /* --- 05. Codex Implementation Notes (协议块) --- */
+        .codex-notes-box {
+            background-color: var(--color-text-main);
+            color: #FAF9F6;
+            border-radius: var(--radius-panel);
+            padding: var(--space-5);
+            grid-column: span 2;
+        }
+
+        .codex-notes-box h3 {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            color: var(--color-accent-mint);
+            margin-bottom: var(--space-3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 4px;
+        }
+
+        .codex-notes-box ol {
+            padding-left: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .codex-notes-box li {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            line-height: 1.6;
+            color: rgba(250, 249, 246, 0.8);
+        }
+
+        /* --- Product Hub --- */
+        .hub-header {
+            border-bottom: 1.2px solid rgba(28, 33, 31, 0.82);
+            padding-bottom: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .hub-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-6);
+            flex-wrap: wrap;
+        }
+
+        .hub-title {
+            font-family: var(--font-serif);
+            font-size: clamp(34px, 7vw, 76px);
+            font-weight: 500;
+            line-height: 0.98;
+            letter-spacing: -1.6px;
+        }
+
+        .hub-subtitle {
+            max-width: 560px;
+            color: var(--color-text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hub-signature {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            color: var(--color-text-subtle);
+            white-space: nowrap;
+            padding-top: 10px;
+        }
+
+        .hub-shell {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.38fr);
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        .hub-aside {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+        }
+
+        .hub-note {
+            background-color: var(--color-glass-bg);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-panel);
+            backdrop-filter: blur(20px) saturate(110%);
+            -webkit-backdrop-filter: blur(20px) saturate(110%);
+            padding: var(--space-5);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .hub-note h2 {
+            font-size: 12px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--color-text-main);
+        }
+
+        .hub-note p,
+        .hub-note li {
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+        }
+
+        .hub-note ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .hub-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2);
+        }
+
+        .hub-stat {
+            border-top: 1px solid var(--color-border-strong);
+            padding-top: var(--space-2);
+        }
+
+        .hub-stat strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .hub-stat span {
+            font-size: 10px;
+            color: var(--color-text-subtle);
+        }
+
+        .product-section {
+            background-color: var(--color-glass-bg);
+            border: 1px solid var(--color-glass-border);
+            border-radius: var(--radius-panel);
+            backdrop-filter: blur(20px) saturate(110%);
+            -webkit-backdrop-filter: blur(20px) saturate(110%);
+            padding: var(--space-5);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+        }
+
+        .product-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--color-border-strong);
+            padding-bottom: var(--space-4);
+        }
+
+        .product-toolbar-title {
+            font-size: 12px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--color-text-main);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+
+        .filter-tab {
+            border: 1px solid rgba(28, 33, 31, 0.12);
+            background-color: rgba(255, 255, 255, 0.18);
+            color: var(--color-text-muted);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+        }
+
+        .filter-tab:hover {
+            background-color: rgba(255, 255, 255, 0.34);
+            color: var(--color-text-main);
+        }
+
+        .filter-tab.active {
+            background-color: rgba(243, 244, 246, 0.72);
+            color: var(--color-text-main);
+            border-color: rgba(28, 33, 31, 0.18);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-4);
+            align-items: stretch;
+        }
+
+        .product-card {
+            min-height: 236px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            background-color: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            border-radius: var(--radius-control);
+            padding: var(--space-4);
+            transition: background-color var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+        }
+
+        .product-card:hover {
+            background-color: rgba(255, 255, 255, 0.34);
+            border-color: rgba(28, 33, 31, 0.13);
+            transform: translateY(-1px);
+        }
+
+        .product-card:hover .product-arrow {
+            opacity: 1;
+            transform: translate(1px, -1px);
+        }
+
+        .product-card[hidden] {
+            display: none;
+        }
+
+        .product-card-top,
+        .product-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+        }
+
+        .product-category {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--color-text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .product-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #9CA3AF;
+        }
+
+        .product-status[data-status="Shipped"] .status-dot {
+            background-color: #10B981;
+        }
+
+        .product-status[data-status="WIP"] .status-dot {
+            background-color: #F59E0B;
+        }
+
+        .product-status[data-status="Archived"] .status-dot {
+            background-color: #9CA3AF;
+        }
+
+        .product-card-body {
+            padding-top: var(--space-5);
+            padding-right: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 17px;
+            line-height: 1.25;
+            font-weight: 650;
+            color: var(--color-text-main);
+            letter-spacing: -0.2px;
+        }
+
+        .product-arrow {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            font-size: 15px;
+            color: var(--color-text-muted);
+            opacity: 0.72;
+            transition: opacity var(--motion-fast), transform var(--motion-fast);
+        }
+
+        .product-description {
+            color: var(--color-text-muted);
+            font-size: 12px;
+            line-height: 1.65;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tech-tags {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .tech-tag {
+            background-color: #F3F4F6;
+            color: var(--color-text-muted);
+            border: 1px solid rgba(28, 33, 31, 0.04);
+            border-radius: var(--radius-small);
+            padding: 3px 7px;
+            font-size: 10px;
+            line-height: 1;
+        }
+
+        .product-date {
+            font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+            font-size: 10px;
+            color: var(--color-text-subtle);
+            white-space: nowrap;
+        }
+
+        /* 响应式断点 */
+        @media (max-width: 992px) {
+            .specimen-grid {
+                grid-template-columns: 1fr;
+            }
+            .codex-notes-box {
+                grid-column: span 1;
+            }
+            .hub-shell {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: var(--space-8) var(--space-3) 80px var(--space-3);
+            }
+            .specimen-header h1 {
+                font-size: 22px;
+            }
+            .hub-title {
+                font-size: 40px;
+            }
+            .hub-signature {
+                white-space: normal;
+                line-height: 1.6;
+            }
+            .color-gradient-container {
+                grid-template-columns: 1fr;
+            }
+            .row-header {
+                grid-template-columns: 24px 1fr auto;
+                gap: var(--space-2);
+            }
+            .row-tag {
+                display: none;
+            }
+            .row-body-content {
+                padding-left: 24px;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-toolbar {
+                align-items: flex-start;
+            }
+            .product-card {
+                min-height: 224px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="specimen-layout">
+
+        <!-- 头部 -->
+        <header class="hub-header">
+            <div class="hub-title-row">
+                <div>
+                    <h1 class="hub-title">AVA'S PRODUCT HUB</h1>
+                    <p class="hub-subtitle">记录我做过、正在做、以及值得继续打磨的小产品。</p>
+                </div>
+                <span class="hub-signature">Based in Shanghai (UTC+8) // Product · Design · Code</span>
+            </div>
+        </header>
+
+        <!-- Product Hub -->
+        <main class="hub-shell">
+            
+            <aside class="hub-aside">
+
+                <section class="hub-note">
+                    <h2>About</h2>
+                    <p>Ava 的个人产品索引。这里放小工具、应用、插件、技能和实验项目，重点记录真实发布与持续迭代。</p>
+                </section>
+
+                <section class="hub-note">
+                    <h2>Snapshot</h2>
+                    <div class="hub-stat-grid">
+                        <div class="hub-stat">
+                            <strong>9</strong>
+                            <span>Products</span>
+                        </div>
+                        <div class="hub-stat">
+                            <strong>5</strong>
+                            <span>Categories</span>
+                        </div>
+                        <div class="hub-stat">
+                            <strong>6</strong>
+                            <span>Shipped</span>
+                        </div>
+                        <div class="hub-stat">
+                            <strong>2</strong>
+                            <span>WIP</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="hub-note">
+                    <h2>Focus</h2>
+                    <ul>
+                        <li>Tools：解决一个明确的小问题。</li>
+                        <li>Apps：可以独立使用的产品雏形。</li>
+                        <li>Skills / Plugins：围绕工作流沉淀的能力模块。</li>
+                    </ul>
+                </section>
+
+            </aside>
+
+            <section class="product-section">
+                <div class="product-toolbar">
+                    <span class="product-toolbar-title">Product Releases</span>
+                    <div class="filter-tabs" aria-label="Product categories">
+                        <button class="filter-tab active" type="button" data-filter="All">All <span data-count="All">0</span></button>
+                        <button class="filter-tab" type="button" data-filter="Skills">Skills <span data-count="Skills">0</span></button>
+                        <button class="filter-tab" type="button" data-filter="Tools">Tools <span data-count="Tools">0</span></button>
+                        <button class="filter-tab" type="button" data-filter="Apps">Apps <span data-count="Apps">0</span></button>
+                        <button class="filter-tab" type="button" data-filter="Plugins">Plugins <span data-count="Plugins">0</span></button>
+                        <button class="filter-tab" type="button" data-filter="Labs">Labs <span data-count="Labs">0</span></button>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <a class="product-card" href="#" data-category="Tools">
+                        <div class="product-card-top">
+                            <span class="product-category">Tools</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Tag Mapping Optimizer</h2>
+                            <p class="product-description">优化电商评论标签映射表，减少重复标签、错位归类和人工清洗成本。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Excel</span>
+                                <span class="tech-tag">Node</span>
+                                <span class="tech-tag">VOC</span>
+                            </div>
+                            <span class="product-date">2026.06</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Skills">
+                        <div class="product-card-top">
+                            <span class="product-category">Skills</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">AI HOT Digest</h2>
+                            <p class="product-description">面向中文 AI 资讯的轻量查询技能，用于快速整理今日热点、来源和可读摘要。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">AI</span>
+                                <span class="tech-tag">Digest</span>
+                                <span class="tech-tag">Skill</span>
+                            </div>
+                            <span class="product-date">2026.06</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Tools">
+                        <div class="product-card-top">
+                            <span class="product-category">Tools</span>
+                            <span class="product-status" data-status="WIP"><span class="status-dot"></span>WIP</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Storage Analyzer</h2>
+                            <p class="product-description">扫描本机磁盘占用并按风险级别整理清理建议，帮助快速判断哪些内容可以处理。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">macOS</span>
+                                <span class="tech-tag">CLI</span>
+                                <span class="tech-tag">Report</span>
+                            </div>
+                            <span class="product-date">2026.06</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Plugins">
+                        <div class="product-card-top">
+                            <span class="product-category">Plugins</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Lark Sheets Workflow</h2>
+                            <p class="product-description">把飞书表格读写、样式处理和批量更新封装成稳定工作流，减少重复操作。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Lark</span>
+                                <span class="tech-tag">Sheets</span>
+                                <span class="tech-tag">API</span>
+                            </div>
+                            <span class="product-date">2026.05</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Apps">
+                        <div class="product-card-top">
+                            <span class="product-category">Apps</span>
+                            <span class="product-status" data-status="WIP"><span class="status-dot"></span>WIP</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Personal Product Hub</h2>
+                            <p class="product-description">用于集中展示个人产品、插件、小工具和持续迭代记录的轻量发布站。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JS</span>
+                            </div>
+                            <span class="product-date">2026.06</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Skills">
+                        <div class="product-card-top">
+                            <span class="product-category">Skills</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">VOC Tag Generator</h2>
+                            <p class="product-description">根据评论、客服会话或售后文本生成产品服务类标签体系，辅助后续分析。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">VOC</span>
+                                <span class="tech-tag">Tags</span>
+                                <span class="tech-tag">Research</span>
+                            </div>
+                            <span class="product-date">2026.05</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Tools">
+                        <div class="product-card-top">
+                            <span class="product-category">Tools</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Frontend Slides Kit</h2>
+                            <p class="product-description">快速生成动画丰富的 HTML 演示文稿，用于产品方案、研究汇报和视觉提案。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Slides</span>
+                                <span class="tech-tag">Frontend</span>
+                                <span class="tech-tag">Motion</span>
+                            </div>
+                            <span class="product-date">2026.04</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Labs">
+                        <div class="product-card-top">
+                            <span class="product-category">Labs</span>
+                            <span class="product-status" data-status="Archived"><span class="status-dot"></span>Archived</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">Fluid Editorial Specimen</h2>
+                            <p class="product-description">早期个人网站视觉规范实验，验证轻量玻璃态、编辑式文字和低频背景流动。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Design</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">Spec</span>
+                            </div>
+                            <span class="product-date">2026.06</span>
+                        </div>
+                    </a>
+
+                    <a class="product-card" href="#" data-category="Apps">
+                        <div class="product-card-top">
+                            <span class="product-category">Apps</span>
+                            <span class="product-status" data-status="Shipped"><span class="status-dot"></span>Shipped</span>
+                        </div>
+                        <span class="product-arrow">↗</span>
+                        <div class="product-card-body">
+                            <h2 class="product-title">PM Artifact Studio</h2>
+                            <p class="product-description">把 PRD、路线图、复盘和发布说明沉淀成可复用模板，适合小团队快速对齐。</p>
+                        </div>
+                        <div class="product-card-footer">
+                            <div class="tech-tags">
+                                <span class="tech-tag">Product</span>
+                                <span class="tech-tag">Docs</span>
+                                <span class="tech-tag">PM</span>
+                            </div>
+                            <span class="product-date">2026.04</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setupProductFilters();
+        });
+
+        function setupProductFilters() {
+            const cards = Array.from(document.querySelectorAll('.product-card'));
+            const tabs = Array.from(document.querySelectorAll('.filter-tab'));
+            const counts = cards.reduce((acc, card) => {
+                const category = card.dataset.category;
+                acc.All += 1;
+                acc[category] = (acc[category] || 0) + 1;
+                return acc;
+            }, { All: 0 });
+
+            document.querySelectorAll('[data-count]').forEach((node) => {
+                node.textContent = counts[node.dataset.count] || 0;
+            });
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.dataset.filter;
+
+                    tabs.forEach((item) => item.classList.toggle('active', item === tab));
+                    cards.forEach((card) => {
+                        card.hidden = filter !== 'All' && card.dataset.category !== filter;
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>
