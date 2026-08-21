@@ -11,7 +11,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link className="product-card" to={`/products/${product.slug}`}>
       <div className="product-card-top">
-        <span className="product-category">{product.category}</span>
+        <span className="product-category">{product.category === 'Labs' ? 'Prompt' : product.category}</span>
         <div className="product-card-actions">
           <StatusBadge status={product.status} />
           <span className="product-arrow" aria-hidden="true">

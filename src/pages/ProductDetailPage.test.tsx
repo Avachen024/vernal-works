@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import ProductDetailPage from './ProductDetailPage';
 
 describe('ProductDetailPage', () => {
@@ -111,5 +112,29 @@ describe('ProductDetailPage', () => {
     expect(screen.queryByText('查看 Skill 说明')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'View Source' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Use Guide' })).not.toBeInTheDocument();
+  });
+
+  it('shows and copies the JTBD prompt', async () => {
+    cleanup();
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+
+    render(
+      <MemoryRouter initialEntries={['/products/jtbd-user-insight-prompt']}>
+        <Routes>
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { name: 'JTBD 用户洞察 Prompt' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '完整提示词' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '复制提示词' }));
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText.mock.calls[0][0]).toContain('## 我的输入');
+    expect(screen.getByText('已复制，可粘贴到 ChatGPT 使用。')).toBeInTheDocument();
   });
 });

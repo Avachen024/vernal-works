@@ -48,3 +48,5 @@
 2026-08-21：重写 VOC Tag Reference Skill 介绍页为面向招聘方的六个中文信息区。
 2026-08-21：移除 VOC Tag Reference Skill 右侧“我的职责”区块。
 2026-08-21：首页筛选项 Labs 更名为 Prompt。
+2026-08-21：移除首页 Snapshot 统计区。
+2026-08-21：新增可复制的 JTBD 用户洞察 Prompt 项目。

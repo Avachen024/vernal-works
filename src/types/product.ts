@@ -50,4 +50,5 @@ export type Product = {
   changelog?: ProductUpdate[];
   links?: ProductLink[];
   updates?: ProductUpdate[];
+  prompt?: string;
 };

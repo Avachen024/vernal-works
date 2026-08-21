@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import StatusBadge from '../components/products/StatusBadge';
 import TechTags from '../components/products/TechTags';
+import PromptCopyCard from '../components/products/PromptCopyCard';
 import { products } from '../data/products';
 import type { Product } from '../types/product';
 import { getProductBySlug } from '../utils/productStats';
@@ -256,6 +257,7 @@ export default function ProductDetailPage() {
   const built = product.built ?? product.highlights;
   const isSkill = product.category === 'Skills';
   const isVocTagReference = product.slug === 'voc-tag-reference-skill';
+  const isPrompt = Boolean(product.prompt);
 
   return (
     <PageShell>
@@ -266,7 +268,7 @@ export default function ProductDetailPage() {
 
         <header className="case-hero">
           <div className="case-meta-line">
-            <span>{product.category}</span>
+            <span>{product.category === 'Labs' ? 'Prompt' : product.category}</span>
             <StatusBadge status={product.status} label={isVocTagReference ? '已交付' : undefined} />
             <span>{product.date}</span>
           </div>
@@ -278,16 +280,20 @@ export default function ProductDetailPage() {
 
         <div className="case-layout">
           <article className="case-narrative">
-            <NarrativeSection title={isVocTagReference ? '项目概述' : 'Overview'} body={product.overview ?? product.detail} />
-            <NarrativeSection title="适用场景" items={isVocTagReference ? product.useCases : undefined} />
+            <NarrativeSection title={isVocTagReference || isPrompt ? '项目概述' : 'Overview'} body={product.overview ?? product.detail} />
+            <NarrativeSection title="适用场景" items={isVocTagReference || isPrompt ? product.useCases : undefined} />
             {!isVocTagReference && isSkill ? <MethodologyNote product={product} /> : null}
             <NarrativeSection
-              title={isVocTagReference ? '解决的问题' : isSkill ? 'Best For' : 'The Problem'}
+              title={isVocTagReference || isPrompt ? '解决的问题' : isSkill ? 'Best For' : 'The Problem'}
               body={product.problem}
             />
-            <NarrativeSection title={isVocTagReference ? '分析流程' : isSkill ? 'How It Works' : 'What I Built'} items={built} />
-            <NarrativeSection title="输出内容" items={isVocTagReference ? product.highlights : undefined} />
-            <NarrativeSection title="Learnings / Next" body={isVocTagReference ? undefined : product.learnings} />
+            <NarrativeSection
+              title={isPrompt ? '使用步骤' : isVocTagReference ? '分析流程' : isSkill ? 'How It Works' : 'What I Built'}
+              items={built}
+            />
+            <NarrativeSection title="输出内容" items={isVocTagReference || isPrompt ? product.highlights : undefined} />
+            <NarrativeSection title="Learnings / Next" body={isVocTagReference || isPrompt ? undefined : product.learnings} />
+            {product.prompt ? <PromptCopyCard prompt={product.prompt} /> : null}
           </article>
 
           <div className="case-side-column">

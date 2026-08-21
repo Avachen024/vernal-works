@@ -5,15 +5,15 @@ import { getProductBySlug, getProductStats, getVisibleProducts } from './product
 describe('product helpers', () => {
   it('counts products by category and status', () => {
     expect(getProductStats(products)).toEqual({
-      total: 4,
-      categories: 2,
-      shipped: 4,
+      total: 5,
+      categories: 3,
+      shipped: 5,
       building: 1
     });
   });
 
   it('filters products by category while keeping all products available', () => {
-    expect(getVisibleProducts(products, 'All')).toHaveLength(4);
+    expect(getVisibleProducts(products, 'All')).toHaveLength(5);
     expect(getVisibleProducts(products, 'Apps')).toHaveLength(0);
     expect(getVisibleProducts(products, 'Plugins').map((product) => product.title)).toEqual(['PageNest']);
     expect(getVisibleProducts(products, 'Skills').map((product) => product.title)).toEqual([
@@ -21,6 +21,7 @@ describe('product helpers', () => {
       'Customer Voice Analyzer',
       'Dimensioned Tag Clustering Analysis'
     ]);
+    expect(getVisibleProducts(products, 'Labs').map((product) => product.title)).toEqual(['JTBD 用户洞察 Prompt']);
   });
 
   it('finds product details by slug', () => {

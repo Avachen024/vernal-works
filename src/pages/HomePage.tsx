@@ -3,7 +3,6 @@ import PageShell from '../components/layout/PageShell';
 import SiteHeader from '../components/layout/SiteHeader';
 import FocusPanel from '../components/panels/FocusPanel';
 import InfoPanel from '../components/panels/InfoPanel';
-import StatsPanel from '../components/panels/StatsPanel';
 import ProductGrid from '../components/products/ProductGrid';
 import ProductToolbar from '../components/products/ProductToolbar';
 import { products } from '../data/products';
@@ -20,7 +19,6 @@ export default function HomePage() {
       <main className="hub-shell">
         <aside className="hub-aside">
           <InfoPanel />
-          <StatsPanel products={products} />
           <FocusPanel />
         </aside>
 
