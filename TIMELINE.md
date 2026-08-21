@@ -50,3 +50,4 @@
 2026-08-21：首页筛选项 Labs 更名为 Prompt。
 2026-08-21：移除首页 Snapshot 统计区。
 2026-08-21：新增可复制的 JTBD 用户洞察 Prompt 项目。
+2026-08-21：移除 JTBD Prompt 页面 Workspace 模拟预览并调整详情页排版。

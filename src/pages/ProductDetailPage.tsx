@@ -261,7 +261,7 @@ export default function ProductDetailPage() {
 
   return (
     <PageShell>
-      <main className="product-detail case-study">
+      <main className={`product-detail case-study${isPrompt ? ' case-study--prompt' : ''}`}>
         <Link className="case-back-link" to="/">
           ← Back to Projects
         </Link>
@@ -276,7 +276,7 @@ export default function ProductDetailPage() {
           <p className="case-summary">{product.summary ?? product.description}</p>
         </header>
 
-        <ProjectPreview product={product} />
+        {!isPrompt ? <ProjectPreview product={product} /> : null}
 
         <div className="case-layout">
           <article className="case-narrative">
