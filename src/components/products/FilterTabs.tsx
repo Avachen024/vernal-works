@@ -18,7 +18,7 @@ export default function FilterTabs({ products, activeFilter, onChange }: FilterT
           type="button"
           onClick={() => onChange(filter)}
         >
-          {filter} <span>{getFilterCount(products, filter)}</span>
+          {filter === 'Labs' ? 'Prompt' : filter} <span>{getFilterCount(products, filter)}</span>
         </button>
       ))}
     </div>

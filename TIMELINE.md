@@ -35,3 +35,16 @@
 2026-06-25：将 PageNest 详情页 Hero Preview 改为更像真实扩展界面的产品预览。
 2026-06-25：将 PageNest 详情页正文小标题恢复为英文。
 2026-06-25：替换 PageNest 详情页 The Problem 说明文案。
+2026-06-25：为 Vernal Works 增加 Soft Bloom Curtain Intro 开场转场动画。
+2026-06-25：优化 Vernal Works Loader 的背景融合与开场转场节奏。
+2026-06-25：修复 Vernal Works Loader 透底问题并减轻首帧动画开销。
+2026-07-30：新增脱敏的 VOC Tag Reference Skill 项目案例。
+2026-08-20：新增 Skill 公开资源、下载包和详情页资源链接。
+2026-08-20：修正 Skill 详情页布局重叠并改为 Skill 专用预览。
+2026-08-20：移除 VOC Tag Reference Skill 的下载、源码查看和使用说明入口，保留站内预览。
+2026-08-20：为 VOC Tag Reference Skill 增加站内可展开说明预览，不公开脚本或下载文件。
+2026-08-20：将 VOC Tag Reference Skill 重构为独立方法论页，并恢复单一下载入口。
+2026-08-20：收紧 VOC Tag Reference Skill 详情页层级，将方法论移入正文并减少预览与右侧栏留白。
+2026-08-21：重写 VOC Tag Reference Skill 介绍页为面向招聘方的六个中文信息区。
+2026-08-21：移除 VOC Tag Reference Skill 右侧“我的职责”区块。
+2026-08-21：首页筛选项 Labs 更名为 Prompt。

@@ -43,6 +43,34 @@ function ProjectPreview({ product }: { product: Product }) {
     );
   }
 
+  if (product.category === 'Skills') {
+    const workflowItems = product.built ?? product.highlights;
+    const visibleItems = workflowItems.slice(0, 4);
+
+    return (
+      <div className="case-preview skill-preview" aria-label={`Skill preview for ${product.title}`}>
+        <div className="skill-preview-panel">
+          <div className="skill-preview-kicker">{product.slug === 'voc-tag-reference-skill' ? '可复用 Skill' : 'Reusable Skill'}</div>
+          <div className="skill-preview-main">
+            <div>
+              <p>{product.description}</p>
+            </div>
+          </div>
+          {visibleItems.length > 0 ? (
+            <ol className="skill-preview-flow">
+              {visibleItems.map((item, index) => (
+                <li key={item}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <p>{item}</p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="case-preview case-preview-placeholder" aria-label={`Project preview for ${product.title}`}>
       <div className="preview-window preview-product-ui">
@@ -110,14 +138,16 @@ function ProjectPreview({ product }: { product: Product }) {
   );
 }
 
-function ProjectLinks({ product }: { product: Product }) {
-  if (!product.liveUrl && !product.githubUrl) {
+function ProjectLinks({ product, title = 'Project Links' }: { product: Product; title?: string }) {
+  const productLinks = product.links ?? [];
+
+  if (!product.liveUrl && !product.githubUrl && productLinks.length === 0) {
     return null;
   }
 
   return (
     <section className="case-links" aria-labelledby="project-links-heading">
-      <h2 id="project-links-heading">Project Links</h2>
+      <h2 id="project-links-heading">{title}</h2>
       <div className="case-link-actions">
         {product.liveUrl ? (
           <a className="case-primary-link" href={product.liveUrl} target="_blank" rel="noreferrer">
@@ -129,6 +159,17 @@ function ProjectLinks({ product }: { product: Product }) {
             View on GitHub
           </a>
         ) : null}
+        {productLinks.map((link, index) => (
+          <a
+            className={!product.liveUrl && index === 0 ? 'case-primary-link' : 'case-secondary-link'}
+            href={link.href}
+            key={`${link.label}-${link.href}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -166,6 +207,31 @@ function NarrativeSection({
   );
 }
 
+function MethodologyNote({ product }: { product: Product }) {
+  const sections = product.methodology ?? [];
+
+  if (sections.length === 0) {
+    return null;
+  }
+
+  return (
+    <details className="case-methodology">
+      <summary>方法论说明</summary>
+      <div className="case-methodology-content">
+        {sections.map((section) => (
+          <section key={section.number}>
+            <span>{section.number}</span>
+            <div>
+              <h3>{section.title}</h3>
+              <p>{section.description}</p>
+            </div>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export default function ProductDetailPage() {
   const { slug } = useParams();
   const product = getProductBySlug(products, slug);
@@ -188,6 +254,8 @@ export default function ProductDetailPage() {
   const stack = product.stack ?? product.techTags;
   const changelog = product.changelog ?? product.updates ?? [];
   const built = product.built ?? product.highlights;
+  const isSkill = product.category === 'Skills';
+  const isVocTagReference = product.slug === 'voc-tag-reference-skill';
 
   return (
     <PageShell>
@@ -199,7 +267,7 @@ export default function ProductDetailPage() {
         <header className="case-hero">
           <div className="case-meta-line">
             <span>{product.category}</span>
-            <StatusBadge status={product.status} />
+            <StatusBadge status={product.status} label={isVocTagReference ? '已交付' : undefined} />
             <span>{product.date}</span>
           </div>
           <h1 className="case-title">{product.title}</h1>
@@ -209,53 +277,60 @@ export default function ProductDetailPage() {
         <ProjectPreview product={product} />
 
         <div className="case-layout">
-          <ProjectLinks product={product} />
-
           <article className="case-narrative">
-            <NarrativeSection title="Overview" body={product.overview ?? product.detail} />
-            <NarrativeSection title="What I Built" items={built} />
-            <NarrativeSection title="The Problem" body={product.problem} />
-            <NarrativeSection title="Learnings / Next" body={product.learnings} />
+            <NarrativeSection title={isVocTagReference ? '项目概述' : 'Overview'} body={product.overview ?? product.detail} />
+            <NarrativeSection title="适用场景" items={isVocTagReference ? product.useCases : undefined} />
+            {!isVocTagReference && isSkill ? <MethodologyNote product={product} /> : null}
+            <NarrativeSection
+              title={isVocTagReference ? '解决的问题' : isSkill ? 'Best For' : 'The Problem'}
+              body={product.problem}
+            />
+            <NarrativeSection title={isVocTagReference ? '分析流程' : isSkill ? 'How It Works' : 'What I Built'} items={built} />
+            <NarrativeSection title="输出内容" items={isVocTagReference ? product.highlights : undefined} />
+            <NarrativeSection title="Learnings / Next" body={isVocTagReference ? undefined : product.learnings} />
           </article>
 
-          <aside className="case-sidebar" aria-label="Project information">
-            <section className="case-sidebar-section">
-              <h2>Status</h2>
-              <StatusBadge status={product.status} />
-            </section>
-
-            {roles.length > 0 ? (
+          <div className="case-side-column">
+            <ProjectLinks product={product} title={isVocTagReference ? '项目资源' : undefined} />
+            <aside className="case-sidebar" aria-label="Project information">
               <section className="case-sidebar-section">
-                <h2>My Role</h2>
-                <div className="case-role-list">
-                  {roles.map((role) => (
-                    <span key={role}>{role}</span>
-                  ))}
-                </div>
+                <h2>{isVocTagReference ? '状态' : 'Status'}</h2>
+                <StatusBadge status={product.status} label={isVocTagReference ? '已交付' : undefined} />
               </section>
-            ) : null}
 
-            {stack.length > 0 ? (
-              <section className="case-sidebar-section">
-                <h2>Stack</h2>
-                <TechTags tags={stack} />
-              </section>
-            ) : null}
+              {!isVocTagReference && roles.length > 0 ? (
+                <section className="case-sidebar-section">
+                  <h2>{isVocTagReference ? '我的职责' : 'My Role'}</h2>
+                  <div className="case-role-list">
+                    {roles.map((role) => (
+                      <span key={role}>{role}</span>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
 
-            {changelog.length > 0 ? (
-              <section className="case-sidebar-section">
-                <h2>Timeline & Log</h2>
-                <div className="case-log">
-                  {changelog.slice(0, 3).map((update) => (
-                    <div className="case-log-item" key={`${update.date}-${update.text}`}>
-                      <time>{update.date}</time>
-                      <p>{update.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-          </aside>
+              {stack.length > 0 ? (
+                <section className="case-sidebar-section">
+                  <h2>{isVocTagReference ? '技术栈' : 'Stack'}</h2>
+                  <TechTags tags={stack} />
+                </section>
+              ) : null}
+
+              {changelog.length > 0 ? (
+                <section className="case-sidebar-section">
+                  <h2>{isVocTagReference ? '时间线' : 'Timeline & Log'}</h2>
+                  <div className="case-log">
+                    {changelog.slice(0, 3).map((update) => (
+                      <div className="case-log-item" key={`${update.date}-${update.text}`}>
+                        <time>{update.date}</time>
+                        <p>{update.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </aside>
+          </div>
         </div>
       </main>
     </PageShell>

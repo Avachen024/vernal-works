@@ -14,6 +14,13 @@ export type ProductUpdate = {
   text: string;
 };
 
+export type SkillMethodSection = {
+  number: string;
+  title: string;
+  description: string;
+  points: string[];
+};
+
 export type Product = {
   slug: string;
   title: string;
@@ -33,10 +40,13 @@ export type Product = {
   highlights: string[];
   date: string;
   overview?: string | string[];
+  useCases?: string[];
   problem?: string | string[];
   designDecisions?: string[];
   built?: string[];
   learnings?: string | string[];
+  methodUrl?: string;
+  methodology?: SkillMethodSection[];
   changelog?: ProductUpdate[];
   links?: ProductLink[];
   updates?: ProductUpdate[];

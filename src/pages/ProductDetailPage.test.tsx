@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import ProductDetailPage from './ProductDetailPage';
@@ -41,5 +41,75 @@ describe('ProductDetailPage', () => {
     expect(screen.getByText(/PageNest 通过新标签页提供一个更清晰的浏览器工作空间/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Learnings / Next' })).not.toBeInTheDocument();
     expect(screen.getAllByText('2026.06').length).toBeGreaterThan(0);
+  });
+
+  it('shows downloadable skill resources when a skill project has custom links', () => {
+    cleanup();
+
+    render(
+      <MemoryRouter initialEntries={['/products/customer-voice-analyzer']}>
+        <Routes>
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { name: 'Customer Voice Analyzer' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Skill preview for Customer Voice Analyzer')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'How It Works' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Best For' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Project Links' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download' })).toHaveAttribute(
+      'href',
+      '/skills/customer-voice-analyzer/customer-voice-analyzer.zip'
+    );
+    expect(screen.getByRole('link', { name: 'View Source' })).toHaveAttribute(
+      'href',
+      '/skills/customer-voice-analyzer/SKILL.md'
+    );
+    expect(screen.getByRole('link', { name: 'Use Guide' })).toHaveAttribute(
+      'href',
+      '/skills/customer-voice-analyzer/USAGE.md'
+    );
+    expect(screen.queryByRole('link', { name: 'View on GitHub' })).not.toBeInTheDocument();
+  });
+
+  it('shows VOC Tag Reference Skill as six flat Chinese information sections for recruiters', () => {
+    cleanup();
+
+    render(
+      <MemoryRouter initialEntries={['/products/voc-tag-reference-skill']}>
+        <Routes>
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { name: 'VOC Tag Reference Skill' })).toBeInTheDocument();
+    const preview = screen.getByLabelText('Skill preview for VOC Tag Reference Skill');
+    expect(preview).toBeInTheDocument();
+    expect(within(preview).queryByText('VOC Tag Reference Skill')).not.toBeInTheDocument();
+    expect(within(preview).getByText('读取并检查反馈文本')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '项目概述' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '适用场景' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '解决的问题' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '分析流程' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '输出内容' })).toBeInTheDocument();
+    expect(screen.queryByText('方法论说明')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '查看方法论' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '项目资源' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '下载 Skill' })).toHaveAttribute(
+      'href',
+      '/skills/voc-tag-reference-skill/voc-tag-reference-skill.zip'
+    );
+    expect(screen.getByRole('heading', { name: '状态' })).toBeInTheDocument();
+    expect(screen.getAllByText('已交付').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('heading', { name: '我的职责' })).not.toBeInTheDocument();
+    expect(screen.queryByText('流程设计')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '技术栈' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '时间线' })).toBeInTheDocument();
+    expect(screen.queryByText('查看 Skill 说明')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'View Source' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Use Guide' })).not.toBeInTheDocument();
   });
 });
