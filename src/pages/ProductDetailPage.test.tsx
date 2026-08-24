@@ -131,6 +131,9 @@ describe('ProductDetailPage', () => {
     expect(screen.getByRole('heading', { name: 'JTBD 用户洞察 Prompt' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '完整提示词' })).toBeInTheDocument();
     expect(screen.queryByLabelText('Project preview for JTBD 用户洞察 Prompt')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Status' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'My Role' })).not.toBeInTheDocument();
+    expect(screen.queryByText('用户研究复盘')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '复制提示词' }));
 

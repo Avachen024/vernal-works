@@ -278,8 +278,9 @@ export default function ProductDetailPage() {
 
         {!isPrompt ? <ProjectPreview product={product} /> : null}
 
-        <div className="case-layout">
-          <article className="case-narrative">
+        <div className={`case-layout${isPrompt ? ' case-layout--prompt' : ''}`}>
+          <article className={`case-narrative${isPrompt ? ' case-narrative--prompt' : ''}`}>
+            {isPrompt && product.prompt ? <PromptCopyCard prompt={product.prompt} /> : null}
             <NarrativeSection title={isVocTagReference || isPrompt ? '项目概述' : 'Overview'} body={product.overview ?? product.detail} />
             <NarrativeSection title="适用场景" items={isVocTagReference || isPrompt ? product.useCases : undefined} />
             {!isVocTagReference && isSkill ? <MethodologyNote product={product} /> : null}
@@ -293,10 +294,10 @@ export default function ProductDetailPage() {
             />
             <NarrativeSection title="输出内容" items={isVocTagReference || isPrompt ? product.highlights : undefined} />
             <NarrativeSection title="Learnings / Next" body={isVocTagReference || isPrompt ? undefined : product.learnings} />
-            {product.prompt ? <PromptCopyCard prompt={product.prompt} /> : null}
+            {!isPrompt && product.prompt ? <PromptCopyCard prompt={product.prompt} /> : null}
           </article>
 
-          <div className="case-side-column">
+          {!isPrompt ? <div className="case-side-column">
             <ProjectLinks product={product} title={isVocTagReference ? '项目资源' : undefined} />
             <aside className="case-sidebar" aria-label="Project information">
               <section className="case-sidebar-section">
@@ -336,7 +337,7 @@ export default function ProductDetailPage() {
                 </section>
               ) : null}
             </aside>
-          </div>
+          </div> : null}
         </div>
       </main>
     </PageShell>

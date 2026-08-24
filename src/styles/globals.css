@@ -890,14 +890,17 @@ button {
   padding-bottom: clamp(12px, 2vw, 24px);
 }
 
-.case-study--prompt .case-layout {
-  grid-template-columns: minmax(0, 760px) 220px;
-  column-gap: clamp(32px, 5vw, 64px);
+.case-layout--prompt {
+  display: block;
 }
 
-.case-study--prompt .case-narrative {
+.case-narrative--prompt {
   max-width: 760px;
   gap: clamp(36px, 5vw, 56px);
+}
+
+.case-narrative--prompt .prompt-copy-card {
+  order: -1;
 }
 
 .case-preview {
