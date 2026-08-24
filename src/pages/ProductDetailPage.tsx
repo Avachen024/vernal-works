@@ -258,6 +258,7 @@ export default function ProductDetailPage() {
   const isSkill = product.category === 'Skills';
   const isVocTagReference = product.slug === 'voc-tag-reference-skill';
   const isPrompt = Boolean(product.prompt);
+  const hideStatusAndRole = product.slug === 'customer-voice-analyzer';
 
   return (
     <PageShell>
@@ -300,12 +301,14 @@ export default function ProductDetailPage() {
           {!isPrompt ? <div className="case-side-column">
             <ProjectLinks product={product} title={isVocTagReference ? '项目资源' : undefined} />
             <aside className="case-sidebar" aria-label="Project information">
-              <section className="case-sidebar-section">
-                <h2>{isVocTagReference ? '状态' : 'Status'}</h2>
-                <StatusBadge status={product.status} label={isVocTagReference ? '已交付' : undefined} />
-              </section>
+              {!hideStatusAndRole ? (
+                <section className="case-sidebar-section">
+                  <h2>{isVocTagReference ? '状态' : 'Status'}</h2>
+                  <StatusBadge status={product.status} label={isVocTagReference ? '已交付' : undefined} />
+                </section>
+              ) : null}
 
-              {!isVocTagReference && roles.length > 0 ? (
+              {!isVocTagReference && !hideStatusAndRole && roles.length > 0 ? (
                 <section className="case-sidebar-section">
                   <h2>{isVocTagReference ? '我的职责' : 'My Role'}</h2>
                   <div className="case-role-list">

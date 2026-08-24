@@ -64,14 +64,14 @@ describe('ProductDetailPage', () => {
       'href',
       '/skills/customer-voice-analyzer/customer-voice-analyzer.zip'
     );
-    expect(screen.getByRole('link', { name: 'View Source' })).toHaveAttribute(
-      'href',
-      '/skills/customer-voice-analyzer/SKILL.md'
-    );
-    expect(screen.getByRole('link', { name: 'Use Guide' })).toHaveAttribute(
-      'href',
-      '/skills/customer-voice-analyzer/USAGE.md'
-    );
+    expect(screen.queryByRole('link', { name: 'View Source' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Use Guide' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Status' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'My Role' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Skill Design')).not.toBeInTheDocument();
+    expect(screen.queryByText('VOC Analysis')).not.toBeInTheDocument();
+    expect(screen.queryByText('Product Strategy')).not.toBeInTheDocument();
+    expect(screen.queryByText('Growth Research')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'View on GitHub' })).not.toBeInTheDocument();
   });
 

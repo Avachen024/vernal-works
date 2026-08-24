@@ -218,9 +218,7 @@ export const products: Product[] = [
       '适合做产品调研、竞品研究和评论复盘'
     ],
     links: [
-      { label: 'Download', href: '/skills/customer-voice-analyzer/customer-voice-analyzer.zip' },
-      { label: 'View Source', href: '/skills/customer-voice-analyzer/SKILL.md' },
-      { label: 'Use Guide', href: '/skills/customer-voice-analyzer/USAGE.md' }
+      { label: 'Download', href: '/skills/customer-voice-analyzer/customer-voice-analyzer.zip' }
     ],
     learnings: [
       '评论分析的重点不是把文本变成很多标签，而是让标签能支持后续的产品取舍。',
