@@ -266,9 +266,7 @@ export const products: Product[] = [
       {
         label: 'Download',
         href: '/skills/dimensioned-tag-clustering-analysis/dimensioned-tag-clustering-analysis.zip'
-      },
-      { label: 'View Source', href: '/skills/dimensioned-tag-clustering-analysis/SKILL.md' },
-      { label: 'Use Guide', href: '/skills/dimensioned-tag-clustering-analysis/USAGE.md' }
+      }
     ],
     learnings: [
       '标签质量不只取决于命名，还取决于维度边界是否清楚。',

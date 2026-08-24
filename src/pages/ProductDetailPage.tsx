@@ -258,7 +258,7 @@ export default function ProductDetailPage() {
   const isSkill = product.category === 'Skills';
   const isVocTagReference = product.slug === 'voc-tag-reference-skill';
   const isPrompt = Boolean(product.prompt);
-  const hideStatusAndRole = product.slug === 'customer-voice-analyzer';
+  const hideStatusAndRole = ['customer-voice-analyzer', 'dimensioned-tag-clustering-analysis'].includes(product.slug);
 
   return (
     <PageShell>

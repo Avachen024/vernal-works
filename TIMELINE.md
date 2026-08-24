@@ -53,3 +53,4 @@
 2026-08-21：移除 JTBD Prompt 页面 Workspace 模拟预览并调整详情页排版。
 2026-08-24：将 JTBD Prompt 页面调整为聚焦复制使用的工具页。
 2026-08-24：精简 Customer Voice Analyzer 的公开信息与资源链接。
+2026-08-24：精简 Dimensioned Tag Clustering Analysis 的公开信息与资源链接。

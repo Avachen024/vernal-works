@@ -114,6 +114,31 @@ describe('ProductDetailPage', () => {
     expect(screen.queryByRole('link', { name: 'Use Guide' })).not.toBeInTheDocument();
   });
 
+  it('keeps only the download resource for Dimensioned Tag Clustering Analysis', () => {
+    cleanup();
+
+    render(
+      <MemoryRouter initialEntries={['/products/dimensioned-tag-clustering-analysis']}>
+        <Routes>
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('link', { name: 'Download' })).toHaveAttribute(
+      'href',
+      '/skills/dimensioned-tag-clustering-analysis/dimensioned-tag-clustering-analysis.zip'
+    );
+    expect(screen.queryByRole('link', { name: 'View Source' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Use Guide' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Status' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'My Role' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Skill Design')).not.toBeInTheDocument();
+    expect(screen.queryByText('VOC Taxonomy')).not.toBeInTheDocument();
+    expect(screen.queryByText('Prompt Design')).not.toBeInTheDocument();
+    expect(screen.queryByText('Research Synthesis')).not.toBeInTheDocument();
+  });
+
   it('shows and copies the JTBD prompt', async () => {
     cleanup();
     const user = userEvent.setup();
